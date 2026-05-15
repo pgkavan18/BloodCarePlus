@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>blood care+ — Project Documentation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 30px;
+            color: #1a1a1a;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        h1 {
+            color: #DC3545;
+            font-size: 28px;
+            border-bottom: 3px solid #DC3545;
+            padding-bottom: 10px;
+            margin-top: 40px;
+        }
+
+        h2 {
+            color: #212529;
+            font-size: 20px;
+            border-bottom: 2px solid #e9ecef;
+            padding-bottom: 8px;
+            margin-top: 35px;
+        }
+
+        h3 {
+            color: #495057;
+            font-size: 16px;
+            margin-top: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        th {
+            background-color: #212529;
+            color: white;
+            padding: 10px 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        code {
+            background-color: #f1f3f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 18px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 12.5px;
+            line-height: 1.5;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e9ecef;
+            margin: 35px 0;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        strong {
+            color: #212529;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                margin: 0;
+                padding: 20px;
+                font-size: 12px;
+            }
+            pre {
+                white-space: pre-wrap;
+                word-wrap: break-word;
+            }
+            h1, h2 {
+                page-break-after: avoid;
+            }
+            table {
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Cover page styling for first h1 */
+        body > h1:first-child {
+            text-align: center;
+            font-size: 34px;
+            margin-top: 80px;
+            margin-bottom: 40px;
+            border-bottom: 4px solid #DC3545;
+        }
+    </style>
+</head>
+<body>
+<h1>blood care+ — Project Documentation</h1>
+<h2>1. Introduction</h2>
+<p><strong>Project Title:</strong> blood care+ — Blood Donor Management System
+<strong>Domain:</strong> Healthcare / Community Service
+<strong>Target Region:</strong> Kodagu District, Karnataka
+<strong>Year:</strong> 2026</p>
+<h3>1.1 Problem Statement</h3>
+<p>In emergency medical situations, finding compatible blood donors quickly is critical. Rural areas like Kodagu district lack a centralized digital platform to connect patients in need with available donors. Hospitals rely on manual phone chains and notice boards, causing dangerous delays.</p>
+<h3>1.2 Objective</h3>
+<p>To develop a full-stack web application that:
+- Allows citizens to register as blood donors.
+- Enables families to post emergency blood requests publicly.
+- Provides hospitals with a secure portal to view donor contact details.
+- Implements a Superadmin system for approving hospital registrations.
+- Uses blood group compatibility matching to find suitable donors instantly.</p>
+<h3>1.3 Scope</h3>
+<ul>
+<li>Public-facing donor registration and emergency request system.</li>
+<li>Role-based access control (Public, Hospital Admin, Superadmin).</li>
+<li>JWT-based authentication for secure hospital access.</li>
+<li>Real-time blood compatibility matching (8 blood groups).</li>
+<li>Rate limiting to prevent API abuse.</li>
+</ul>
+<hr />
+<h2>2. System Architecture</h2>
+<h3>2.1 Technology Stack</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Layer</th>
+<th style="text-align: left;">Technology</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Frontend</td>
+<td style="text-align: left;">HTML5, CSS3, JavaScript (ES6+)</td>
+<td style="text-align: left;">User interface and interaction</td>
+</tr>
+<tr>
+<td style="text-align: left;">UI Framework</td>
+<td style="text-align: left;">Bootstrap 5.3.2</td>
+<td style="text-align: left;">Responsive layout and components</td>
+</tr>
+<tr>
+<td style="text-align: left;">Icons</td>
+<td style="text-align: left;">Font Awesome 6.4.2</td>
+<td style="text-align: left;">Visual icons throughout the UI</td>
+</tr>
+<tr>
+<td style="text-align: left;">Charts</td>
+<td style="text-align: left;">Chart.js</td>
+<td style="text-align: left;">Blood group analytics visualization</td>
+</tr>
+<tr>
+<td style="text-align: left;">Backend</td>
+<td style="text-align: left;">Python 3 + Flask</td>
+<td style="text-align: left;">REST API server</td>
+</tr>
+<tr>
+<td style="text-align: left;">Database</td>
+<td style="text-align: left;">MySQL (via XAMPP)</td>
+<td style="text-align: left;">Persistent data storage</td>
+</tr>
+<tr>
+<td style="text-align: left;">Authentication</td>
+<td style="text-align: left;">JWT (JSON Web Tokens)</td>
+<td style="text-align: left;">Secure admin/superadmin sessions</td>
+</tr>
+<tr>
+<td style="text-align: left;">Password Security</td>
+<td style="text-align: left;">Werkzeug (pbkdf2:sha256)</td>
+<td style="text-align: left;">Password hashing</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rate Limiting</td>
+<td style="text-align: left;">Flask-Limiter</td>
+<td style="text-align: left;">API abuse prevention</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Architecture Overview</h3>
+<pre><code>FRONTEND (Browser)
+  index.html, dashboard.html, register.html,
+  request_blood.html, admin_login.html,
+  admin_dashboard.html, superadmin.html
+  js/config.js (API URL configuration)
+        |
+        |  HTTP Requests (fetch API)
+        v
+BACKEND (Flask API on port 5000)
+  app.py (Main application)
+    ├── routes/public.py    (Public API)
+    ├── routes/admin.py     (Secure hospital API)
+    └── routes/superadmin.py (Approval API)
+  extensions.py (Rate Limiter)
+        |
+        |  mysql.connector
+        v
+DATABASE (MySQL via XAMPP)
+  ├── users           (Blood donors)
+  ├── blood_requests  (Emergency requests)
+  └── admins          (Hospital accounts)
+</code></pre>
+<h3>2.3 Design Pattern</h3>
+<p>The backend follows the Blueprint Pattern — a modular architecture where related routes are grouped into separate files (public, admin, superadmin) and registered with the main Flask app. This promotes:
+- Separation of Concerns: Each module handles one responsibility.
+- Maintainability: Changes to one module don't affect others.
+- Scalability: New modules can be added without modifying existing code.</p>
+<hr />
+<h2>3. Database Design</h2>
+<h3>3.1 Table: users (Blood Donors)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">id</td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">PRIMARY KEY, AUTO_INCREMENT</td>
+<td style="text-align: left;">Unique donor ID</td>
+</tr>
+<tr>
+<td style="text-align: left;">full_name</td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Donor's full name</td>
+</tr>
+<tr>
+<td style="text-align: left;">blood_group</td>
+<td style="text-align: left;">ENUM (8 types)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Blood type</td>
+</tr>
+<tr>
+<td style="text-align: left;">phone_number</td>
+<td style="text-align: left;">VARCHAR(15)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Contact number</td>
+</tr>
+<tr>
+<td style="text-align: left;">location</td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Town in Kodagu</td>
+</tr>
+<tr>
+<td style="text-align: left;">is_available</td>
+<td style="text-align: left;">BOOLEAN</td>
+<td style="text-align: left;">DEFAULT TRUE</td>
+<td style="text-align: left;">Availability toggle</td>
+</tr>
+<tr>
+<td style="text-align: left;">registration_date</td>
+<td style="text-align: left;">TIMESTAMP</td>
+<td style="text-align: left;">DEFAULT CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">Auto-set on insert</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Table: blood_requests (Emergency Requests)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">id</td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">PRIMARY KEY, AUTO_INCREMENT</td>
+<td style="text-align: left;">Unique request ID</td>
+</tr>
+<tr>
+<td style="text-align: left;">patient_name</td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Patient's name</td>
+</tr>
+<tr>
+<td style="text-align: left;">hospital_name</td>
+<td style="text-align: left;">VARCHAR(150)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Hospital in Kodagu</td>
+</tr>
+<tr>
+<td style="text-align: left;">required_blood_group</td>
+<td style="text-align: left;">ENUM (8 types)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Blood type needed</td>
+</tr>
+<tr>
+<td style="text-align: left;">units_needed</td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">NOT NULL, CHECK &gt; 0</td>
+<td style="text-align: left;">Volume required</td>
+</tr>
+<tr>
+<td style="text-align: left;">contact_number</td>
+<td style="text-align: left;">VARCHAR(15)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Family contact</td>
+</tr>
+<tr>
+<td style="text-align: left;">status</td>
+<td style="text-align: left;">ENUM('active','fulfilled')</td>
+<td style="text-align: left;">DEFAULT 'active'</td>
+<td style="text-align: left;">Request lifecycle</td>
+</tr>
+<tr>
+<td style="text-align: left;">request_date</td>
+<td style="text-align: left;">TIMESTAMP</td>
+<td style="text-align: left;">DEFAULT CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">Auto-set</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Table: admins (Hospital/Blood Bank Accounts)</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Column</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Constraints</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">id</td>
+<td style="text-align: left;">INT</td>
+<td style="text-align: left;">PRIMARY KEY, AUTO_INCREMENT</td>
+<td style="text-align: left;">Unique admin ID</td>
+</tr>
+<tr>
+<td style="text-align: left;">organization_name</td>
+<td style="text-align: left;">VARCHAR(150)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Hospital name</td>
+</tr>
+<tr>
+<td style="text-align: left;">email</td>
+<td style="text-align: left;">VARCHAR(150)</td>
+<td style="text-align: left;">UNIQUE</td>
+<td style="text-align: left;">Contact email</td>
+</tr>
+<tr>
+<td style="text-align: left;">license_number</td>
+<td style="text-align: left;">VARCHAR(100)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">Medical license</td>
+</tr>
+<tr>
+<td style="text-align: left;">username</td>
+<td style="text-align: left;">VARCHAR(50)</td>
+<td style="text-align: left;">UNIQUE, NOT NULL</td>
+<td style="text-align: left;">Login username</td>
+</tr>
+<tr>
+<td style="text-align: left;">password_hash</td>
+<td style="text-align: left;">VARCHAR(255)</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Hashed password</td>
+</tr>
+<tr>
+<td style="text-align: left;">role</td>
+<td style="text-align: left;">ENUM('hospital','blood_bank','superadmin')</td>
+<td style="text-align: left;">NOT NULL</td>
+<td style="text-align: left;">Account type</td>
+</tr>
+<tr>
+<td style="text-align: left;">approval_status</td>
+<td style="text-align: left;">ENUM('pending','approved','rejected')</td>
+<td style="text-align: left;">DEFAULT 'pending'</td>
+<td style="text-align: left;">Approval state</td>
+</tr>
+<tr>
+<td style="text-align: left;">created_at</td>
+<td style="text-align: left;">TIMESTAMP</td>
+<td style="text-align: left;">DEFAULT CURRENT_TIMESTAMP</td>
+<td style="text-align: left;">Registration date</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Design Process</h2>
+<h3>4.1 UI/UX Design Principles</h3>
+<ol>
+<li>Emergency-First: Red color scheme communicates urgency. Critical actions use large, bold buttons.</li>
+<li>Mobile-Responsive: Bootstrap grid ensures usability on phones (hospital staff in corridors).</li>
+<li>Progressive Disclosure: Public users see masked contacts; admins see full details after login.</li>
+<li>Micro-Animations: Card hover effects, heartbeat animation on blood drop icon, and loading spinners.</li>
+<li>Accessibility: Semantic HTML, ARIA labels, high-contrast text, and keyboard-navigable forms.</li>
+</ol>
+<h3>4.2 Color Palette</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Element</th>
+<th style="text-align: left;">Color</th>
+<th style="text-align: left;">Hex Code</th>
+<th style="text-align: left;">Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Primary</td>
+<td style="text-align: left;">Red</td>
+<td style="text-align: left;">#DC3545</td>
+<td style="text-align: left;">Headers, CTAs, urgency</td>
+</tr>
+<tr>
+<td style="text-align: left;">Secondary</td>
+<td style="text-align: left;">Dark</td>
+<td style="text-align: left;">#212529</td>
+<td style="text-align: left;">Admin portals, secure areas</td>
+</tr>
+<tr>
+<td style="text-align: left;">Accent</td>
+<td style="text-align: left;">Gold</td>
+<td style="text-align: left;">#FFC107</td>
+<td style="text-align: left;">Superadmin, highlights</td>
+</tr>
+<tr>
+<td style="text-align: left;">Background</td>
+<td style="text-align: left;">Light Gray</td>
+<td style="text-align: left;">#F8F9FA</td>
+<td style="text-align: left;">Page backgrounds</td>
+</tr>
+<tr>
+<td style="text-align: left;">Success</td>
+<td style="text-align: left;">Green</td>
+<td style="text-align: left;">#198754</td>
+<td style="text-align: left;">Donor matches, approvals</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Custom CSS Features</h3>
+<ul>
+<li>Heartbeat animation on blood drop icons for visual urgency.</li>
+<li>Card hover effects with subtle red shadow glow for interactivity.</li>
+<li>Soft badge edges with box shadows for premium feel.</li>
+<li>Inter font family for modern, clean typography.</li>
+</ul>
+<h3>4.4 Page Flow</h3>
+<pre><code>Landing Page (index.html)
+  ├── Register as Donor (register.html)
+  ├── Request Blood (request_blood.html)
+  ├── Public Dashboard (dashboard.html)
+  │     └── View active requests (masked contacts)
+  ├── Hospital Login (admin_login.html)
+  │     ├── Login Tab -&gt; Admin Dashboard (admin_dashboard.html)
+  │     │     ├── View unmasked contacts
+  │     │     ├── Call family directly (tel: links)
+  │     │     └── Mark request as fulfilled
+  │     └── Register Tab -&gt; Submit for Superadmin approval
+  └── Superadmin Portal (superadmin.html)
+        ├── View pending hospital registrations
+        ├── Approve hospitals
+        └── Reject hospitals
+</code></pre>
+<hr />
+<h2>5. Module Descriptions</h2>
+<h3>5.1 Public Module (routes/public.py)</h3>
+<p>Handles all unauthenticated, public-facing functionality.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">/api/register</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;">Register a new blood donor</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/request_blood</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;">Create an emergency blood request</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/active_requests</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;">Fetch active requests (contacts masked)</td>
+</tr>
+</tbody>
+</table>
+<p>Key Features:
+- Input validation using regex (names: letters only, phone: exactly 10 digits).
+- Blood group compatibility matching using a medical compatibility table.
+- Mock SMS notification system for matching donors.
+- Rate limited to 5 requests per minute.</p>
+<h3>5.2 Admin Module (routes/admin.py)</h3>
+<p>Secure hospital and blood bank operations.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Auth</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">/api/admin/register</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">Hospital registration (pending approval)</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/admin/login</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;">No</td>
+<td style="text-align: left;">JWT token generation</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/admin/active_requests</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;">JWT</td>
+<td style="text-align: left;">Fetch requests with unmasked contacts</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/admin/request/<id>/fulfill</td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;">JWT</td>
+<td style="text-align: left;">Mark request as fulfilled</td>
+</tr>
+</tbody>
+</table>
+<p>Key Features:
+- Password hashing with PBKDF2-SHA256 (industry standard).
+- JWT tokens with 24-hour expiry for session management.
+- Email validation using email-validator library.
+- Full donor details visible to authenticated admins only.</p>
+<h3>5.3 Superadmin Module (routes/superadmin.py)</h3>
+<p>Administrative oversight and hospital approval workflow.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Endpoint</th>
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Auth</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">/api/superadmin/login</td>
+<td style="text-align: left;">POST</td>
+<td style="text-align: left;">Password</td>
+<td style="text-align: left;">Superadmin authentication</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/superadmin/pending</td>
+<td style="text-align: left;">GET</td>
+<td style="text-align: left;">JWT</td>
+<td style="text-align: left;">List pending hospital registrations</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/superadmin/approve/<id></td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;">JWT</td>
+<td style="text-align: left;">Approve a hospital</td>
+</tr>
+<tr>
+<td style="text-align: left;">/api/superadmin/reject/<id></td>
+<td style="text-align: left;">PUT</td>
+<td style="text-align: left;">JWT</td>
+<td style="text-align: left;">Reject a hospital</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Security Implementation</h2>
+<h3>6.1 Authentication Flow</h3>
+<pre><code>Hospital Admin Login:
+  1. Admin submits username + password
+  2. Server verifies against hashed password in DB
+  3. Server checks approval_status == 'approved'
+  4. Server generates JWT token (24hr expiry)
+  5. Token stored in browser localStorage
+  6. All subsequent requests include: Authorization: Bearer &lt;token&gt;
+</code></pre>
+<h3>6.2 Security Measures</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Implementation</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Password Hashing</td>
+<td style="text-align: left;">Werkzeug PBKDF2-SHA256</td>
+<td style="text-align: left;">Passwords never stored in plain text</td>
+</tr>
+<tr>
+<td style="text-align: left;">JWT Authentication</td>
+<td style="text-align: left;">PyJWT with HS256</td>
+<td style="text-align: left;">Stateless, secure session tokens</td>
+</tr>
+<tr>
+<td style="text-align: left;">Rate Limiting</td>
+<td style="text-align: left;">Flask-Limiter (5-10/min)</td>
+<td style="text-align: left;">Prevent brute-force and spam</td>
+</tr>
+<tr>
+<td style="text-align: left;">Input Validation</td>
+<td style="text-align: left;">Regex on both client and server</td>
+<td style="text-align: left;">Prevent injection attacks</td>
+</tr>
+<tr>
+<td style="text-align: left;">CORS</td>
+<td style="text-align: left;">Flask-CORS</td>
+<td style="text-align: left;">Control cross-origin access</td>
+</tr>
+<tr>
+<td style="text-align: left;">Data Masking</td>
+<td style="text-align: left;">Contact numbers hidden publicly</td>
+<td style="text-align: left;">Privacy protection</td>
+</tr>
+<tr>
+<td style="text-align: left;">Client-Side Guards</td>
+<td style="text-align: left;">localStorage token check</td>
+<td style="text-align: left;">Redirect unauthorized users</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Blood Group Compatibility Table</h3>
+<pre><code>Recipient -&gt; Can Receive From:
+  O-  &lt;- [O-]
+  O+  &lt;- [O+, O-]
+  A-  &lt;- [A-, O-]
+  A+  &lt;- [A+, A-, O+, O-]
+  B-  &lt;- [B-, O-]
+  B+  &lt;- [B+, B-, O+, O-]
+  AB- &lt;- [AB-, A-, B-, O-]
+  AB+ &lt;- [AB+, AB-, A+, A-, B+, B-, O+, O-]  (Universal Recipient)
+</code></pre>
+<p>This compatibility logic is implemented in routes/public.py and used for intelligent donor matching.</p>
+<hr />
+<h2>7. Frontend Pages Summary</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Page</th>
+<th style="text-align: left;">File</th>
+<th style="text-align: left;">Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Landing Page</td>
+<td style="text-align: left;">index.html</td>
+<td style="text-align: left;">Hero section, CTAs, How It Works</td>
+</tr>
+<tr>
+<td style="text-align: left;">Public Dashboard</td>
+<td style="text-align: left;">dashboard.html</td>
+<td style="text-align: left;">Active requests with masked contacts + chart</td>
+</tr>
+<tr>
+<td style="text-align: left;">Donor Registration</td>
+<td style="text-align: left;">register.html</td>
+<td style="text-align: left;">Form to register as a blood donor</td>
+</tr>
+<tr>
+<td style="text-align: left;">Blood Request</td>
+<td style="text-align: left;">request_blood.html</td>
+<td style="text-align: left;">Form to post an emergency request</td>
+</tr>
+<tr>
+<td style="text-align: left;">Hospital Login</td>
+<td style="text-align: left;">admin_login.html</td>
+<td style="text-align: left;">Login + Registration tabs for hospitals</td>
+</tr>
+<tr>
+<td style="text-align: left;">Admin Dashboard</td>
+<td style="text-align: left;">admin_dashboard.html</td>
+<td style="text-align: left;">Unmasked data, donor matching, fulfill</td>
+</tr>
+<tr>
+<td style="text-align: left;">Superadmin Portal</td>
+<td style="text-align: left;">superadmin.html</td>
+<td style="text-align: left;">Approve/reject pending registrations</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. Project File Structure</h2>
+<pre><code>bloodcare/
+├── Backend/
+│   ├── __init__.py              # Package marker
+│   ├── app.py                   # Main Flask application
+│   ├── extensions.py            # Rate limiter configuration
+│   ├── requirements.txt         # Python dependencies
+│   └── routes/
+│       ├── __init__.py          # Package marker
+│       ├── public.py            # Public API routes
+│       ├── admin.py             # Secure admin routes
+│       └── superadmin.py        # Superadmin approval routes
+├── database/
+│   └── database.sql             # Schema + seed data
+├── frontend/
+│   ├── index.html               # Landing page
+│   ├── dashboard.html           # Public dashboard
+│   ├── register.html            # Donor registration
+│   ├── request_blood.html       # Emergency request form
+│   ├── admin_login.html         # Hospital login/register
+│   ├── admin_dashboard.html     # Secure admin dashboard
+│   ├── superadmin.html          # Superadmin portal
+│   ├── css/
+│   │   └── style.css            # Custom animations and styles
+│   └── js/
+│       ├── config.js            # API base URL configuration
+│       ├── dashboard.js         # Public dashboard logic
+│       ├── register.js          # Donor registration logic
+│       ├── request_blood.js     # Blood request form logic
+│       ├── admin_login.js       # Admin login + registration
+│       ├── admin_dashboard.js   # Secure dashboard logic
+│       └── superadmin.js        # Superadmin approval logic
+└── DOCUMENTATION.md             # This file
+</code></pre>
+<hr />
+<h2>9. Installation and Setup</h2>
+<h3>Prerequisites</h3>
+<ul>
+<li>Python 3.8 or higher</li>
+<li>XAMPP (for MySQL and Apache)</li>
+<li>Web browser (Chrome, Firefox, or Edge)</li>
+</ul>
+<h3>Step 1: Database Setup</h3>
+<ol>
+<li>Open XAMPP Control Panel and start Apache and MySQL.</li>
+<li>Open http://localhost/phpmyadmin in your browser.</li>
+<li>Create a new database named: bloodcare_db</li>
+<li>Click the Import tab and select: database/database.sql</li>
+<li>Click Go to execute.</li>
+</ol>
+<h3>Step 2: Install Python Dependencies</h3>
+<pre><code>pip install -r Backend/requirements.txt
+</code></pre>
+<h3>Step 3: Start the Flask Server</h3>
+<pre><code>python Backend/app.py
+</code></pre>
+<p>The server will start at: http://127.0.0.1:5000</p>
+<h3>Step 4: Open the Website</h3>
+<p>Open frontend/index.html in your web browser.</p>
+<hr />
+<h2>10. Testing Credentials</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Username</th>
+<th style="text-align: left;">Password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Hospital Admin</td>
+<td style="text-align: left;">apollo_admin</td>
+<td style="text-align: left;">admin123</td>
+</tr>
+<tr>
+<td style="text-align: left;">Superadmin</td>
+<td style="text-align: left;">(prompted on page)</td>
+<td style="text-align: left;">supersecret123</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Future Enhancements</h2>
+<ul>
+<li>Real SMS notifications via Twilio API.</li>
+<li>Donor availability scheduling (date-based).</li>
+<li>Blood inventory tracking for hospitals.</li>
+<li>Mobile application using React Native.</li>
+<li>Google Maps integration for nearest donor location.</li>
+<li>Donor history and donation frequency tracking.</li>
+</ul>
+<hr />
+<h2>12. Conclusion</h2>
+<p>blood care+ is a full-stack web application that addresses the critical need for rapid blood donor matching in Kodagu district. The system implements industry-standard security practices (JWT, password hashing, rate limiting), a modular backend architecture (Flask Blueprints), and a responsive, user-friendly frontend. The role-based access control ensures data privacy while enabling efficient emergency response workflows for hospitals.</p>
+<hr />
+<p>(c) 2026 - blood care+ | Student College Project</p>
+</body>
+</html>

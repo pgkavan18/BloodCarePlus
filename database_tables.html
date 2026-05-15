@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+    body { font-family: Arial, sans-serif; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 30px; }
+    th, td { border: 1px solid #000000; padding: 8px; text-align: left; }
+    th { background-color: #f2f2f2; font-weight: bold; }
+    h3 { color: #333333; }
+</style>
+</head>
+<body>
+
+    <h3>1. users Table (Stores Blood Donor Information)</h3>
+    <table>
+        <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>id</td>
+            <td>INT</td>
+            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+            <td>Unique identifier for each donor.</td>
+        </tr>
+        <tr>
+            <td>full_name</td>
+            <td>VARCHAR(100)</td>
+            <td>NOT NULL</td>
+            <td>The full name of the blood donor.</td>
+        </tr>
+        <tr>
+            <td>blood_group</td>
+            <td>ENUM</td>
+            <td>NOT NULL</td>
+            <td>Donor's blood type (A+, A-, B+, B-, AB+, AB-, O+, O-).</td>
+        </tr>
+        <tr>
+            <td>phone_number</td>
+            <td>VARCHAR(15)</td>
+            <td>NOT NULL</td>
+            <td>Contact number for emergency calls.</td>
+        </tr>
+        <tr>
+            <td>location</td>
+            <td>VARCHAR(255)</td>
+            <td>NOT NULL</td>
+            <td>City or town of the donor (e.g., in Kodagu).</td>
+        </tr>
+        <tr>
+            <td>is_available</td>
+            <td>BOOLEAN</td>
+            <td>DEFAULT TRUE, NOT NULL</td>
+            <td>Toggle to show if the donor is currently available to donate.</td>
+        </tr>
+        <tr>
+            <td>registration_date</td>
+            <td>TIMESTAMP</td>
+            <td>DEFAULT CURRENT_TIMESTAMP</td>
+            <td>Automatically records the exact time of registration.</td>
+        </tr>
+    </table>
+
+    <h3>2. blood_requests Table (Stores Emergency Requests)</h3>
+    <table>
+        <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>id</td>
+            <td>INT</td>
+            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+            <td>Unique identifier for each request.</td>
+        </tr>
+        <tr>
+            <td>patient_name</td>
+            <td>VARCHAR(100)</td>
+            <td>NOT NULL</td>
+            <td>The name of the patient requiring blood.</td>
+        </tr>
+        <tr>
+            <td>hospital_name</td>
+            <td>VARCHAR(150)</td>
+            <td>NOT NULL</td>
+            <td>The name of the hospital where the patient is admitted.</td>
+        </tr>
+        <tr>
+            <td>required_blood_group</td>
+            <td>ENUM</td>
+            <td>NOT NULL</td>
+            <td>The specific blood type needed by the patient.</td>
+        </tr>
+        <tr>
+            <td>units_needed</td>
+            <td>INT</td>
+            <td>NOT NULL, CHECK (units > 0)</td>
+            <td>Number of blood units/bottles required.</td>
+        </tr>
+        <tr>
+            <td>contact_number</td>
+            <td>VARCHAR(15)</td>
+            <td>NOT NULL</td>
+            <td>Emergency contact number of the patient's family.</td>
+        </tr>
+        <tr>
+            <td>status</td>
+            <td>ENUM</td>
+            <td>DEFAULT 'active', NOT NULL</td>
+            <td>Tracks if the request is 'active' or 'fulfilled'.</td>
+        </tr>
+        <tr>
+            <td>request_date</td>
+            <td>TIMESTAMP</td>
+            <td>DEFAULT CURRENT_TIMESTAMP</td>
+            <td>Automatically records when the request was posted.</td>
+        </tr>
+    </table>
+
+    <h3>3. admins Table (Stores Hospital/Admin Credentials)</h3>
+    <table>
+        <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Constraints</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <td>id</td>
+            <td>INT</td>
+            <td>PRIMARY KEY, AUTO_INCREMENT</td>
+            <td>Unique identifier for the administrative account.</td>
+        </tr>
+        <tr>
+            <td>organization_name</td>
+            <td>VARCHAR(150)</td>
+            <td>NOT NULL</td>
+            <td>Name of the registering hospital or blood bank.</td>
+        </tr>
+        <tr>
+            <td>email</td>
+            <td>VARCHAR(150)</td>
+            <td>UNIQUE</td>
+            <td>Official contact email address.</td>
+        </tr>
+        <tr>
+            <td>license_number</td>
+            <td>VARCHAR(100)</td>
+            <td>(Optional)</td>
+            <td>Medical license number for verification purposes.</td>
+        </tr>
+        <tr>
+            <td>username</td>
+            <td>VARCHAR(50)</td>
+            <td>UNIQUE, NOT NULL</td>
+            <td>Login username for the system.</td>
+        </tr>
+        <tr>
+            <td>password_hash</td>
+            <td>VARCHAR(255)</td>
+            <td>NOT NULL</td>
+            <td>Securely hashed password (PBKDF2-SHA256).</td>
+        </tr>
+        <tr>
+            <td>role</td>
+            <td>ENUM</td>
+            <td>NOT NULL</td>
+            <td>Account privileges ('hospital', 'blood_bank', 'superadmin').</td>
+        </tr>
+        <tr>
+            <td>approval_status</td>
+            <td>ENUM</td>
+            <td>DEFAULT 'pending', NOT NULL</td>
+            <td>Verification state ('pending', 'approved', 'rejected').</td>
+        </tr>
+        <tr>
+            <td>created_at</td>
+            <td>TIMESTAMP</td>
+            <td>DEFAULT CURRENT_TIMESTAMP</td>
+            <td>Automatically records the exact time of account creation.</td>
+        </tr>
+    </table>
+
+</body>
+</html>
